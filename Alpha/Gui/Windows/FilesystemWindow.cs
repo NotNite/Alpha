@@ -85,7 +85,13 @@ public class FilesystemWindow : Window, IDisposable {
 
             ImGui.InputText("##FilesystemWindow_ManualFile", ref this.manualFile, 1024);
             ImGui.SameLine();
-            if (ImGui.Button("Open")) this.Open(new PathService.File(this.manualFile));
+            if (ImGui.Button("Open")) {
+                var hash = Util.GetFullHash(this.manualFile);
+                var file = this.pathService.Files.Values
+                    .SelectMany(v => v.Values)
+                    .FirstOrDefault(f => f.Hash == hash);
+                if (file is not null) this.Open(file);
+            }
 
             var hasSelectedFiles = this.selectedFiles.Count > 0;
             if (!hasSelectedFiles) ImGui.BeginDisabled();

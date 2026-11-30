@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.Globalization;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -40,13 +41,16 @@ public static class Util {
     }
 
     public static (uint Folder, uint File) GetHash(string path) {
-        path = path.ToLower();
+        path = path.ToLowerInvariant();
         var bytes = Encoding.UTF8.GetBytes(path); // `char` is utf16 lol
         var folder = bytes.AsSpan(0, path.LastIndexOf('/'));
         var file = bytes.AsSpan(path.LastIndexOf('/') + 1);
-
-        var folderHash = Lumina.Misc.Crc32.Get(folder);
-        var fileHash = Lumina.Misc.Crc32.Get(file);
+        var folderHash = folder[0] == '~'
+                             ? uint.Parse(folder[1..], NumberStyles.HexNumber)
+                             : Lumina.Misc.Crc32.Get(folder);
+        var fileHash = file[0] == '~'
+                           ? uint.Parse(file[1..], NumberStyles.HexNumber)
+                           : Lumina.Misc.Crc32.Get(file);
         return (folderHash, fileHash);
     }
 
