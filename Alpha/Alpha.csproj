@@ -17,8 +17,8 @@
         <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.3"/>
 
         <!-- FFXIV -->
-        <PackageReference Include="Lumina" Version="7.2.0" />
-        <PackageReference Include="Lumina.Excel" Version="7.4.3" />
+        <PackageReference Include="Lumina" Version="8.0.1" />
+        <PackageReference Include="Lumina.Excel" Version="7.5.0" />
         <TrimmerRootAssembly Include="Lumina"/>
         <TrimmerRootAssembly Include="Lumina.Excel"/>
 
