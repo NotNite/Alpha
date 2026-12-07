@@ -41,13 +41,13 @@
   },
   {
     "pname": "Lumina",
-    "version": "7.2.0",
-    "hash": "sha256-Q7cYPqsVIAGvv5rIrP5ztHixBbA3jPKlu/X+Y0TmKDs="
+    "version": "8.0.1",
+    "hash": "sha256-w5UfLS471O/iT0XrKjcPmripFj9Co4rzmIU2Bd1fsVY="
   },
   {
     "pname": "Lumina.Excel",
-    "version": "7.4.3",
-    "hash": "sha256-ykB2lFuzjB0nI+uNIuD1dQYgo2HTW89zZt3JZKe6d+A="
+    "version": "7.5.0",
+    "hash": "sha256-HfC4YgSEkpPNd8cWpvF3V7HAZyBI4YxveBy41E/qoUM="
   },
   {
     "pname": "Microsoft.CodeAnalysis.Analyzers",

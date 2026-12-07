@@ -16,7 +16,7 @@
           version = "1.0.0.0";
           src = ./.;
           projectFile = "Alpha/Alpha.csproj";
-          nugetDeps = ./deps.json; # to update: `nix build .#default.passthru.fetch-deps && ./result deps.json`
+          nugetDeps = ./deps.json; # to update: `dotnet restore --packages out && nix run nixpkgs#nuget-to-json out > deps.json`
           dotnet-sdk = pkgs.dotnetCorePackages.sdk_10_0;
           dotnet-runtime = pkgs.dotnetCorePackages.runtime_10_0;
           runtimeDeps = [ pkgs.SDL pkgs.glib pkgs.gtk3 ];
